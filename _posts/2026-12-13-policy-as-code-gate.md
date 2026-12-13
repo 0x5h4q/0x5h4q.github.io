@@ -5,8 +5,8 @@ categories: [Cloud Security, DevSecOps]
 tags: [terraform, opa, rego, conftest, iac, policy-as-code]
 classes: wide
 header:
-  image: /assets/images/IACGATE/conftest-fail.png
-  teaser: /assets/images/IACGATE/conftest-fail.png
+  image: /assets/images/IACGATE/header.png
+  teaser: /assets/images/IACGATE/teaser.png
 ---
 
 <style>
@@ -15,7 +15,7 @@ p {
 }
 </style>
 
-# I Built a Gate That Blocks Bad Infra Before It Ships
+# IaC Policy Gate
 
 ## Overview
 
@@ -157,6 +157,8 @@ FAIL - restrict_public_buckets is false, public access is not fully blocked
 
 That red is the whole point. Plan went in, my rule read it, the bad bucket got blocked four ways. ✅
 
+first policy, first blood (ง •̀_•́)ง
+
 ---
 
 ## 6. Where it's going
@@ -185,6 +187,10 @@ Anyone can print a pass/fail. The thing worth building is evidence you can hand 
 
 ---
 
+one bucket down, a whole cloud of misconfigs to go ಠ_ಠ
+
 SAYONARAAA!!!
+
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHZqZXMzamI0emhiMmxhcnA1azk2YndjZ2UzMWQ2dmpqZXA4aXJ6dSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/VbhG6l7WHk8LuX68EF/giphy.gif" style="width: 100%; height: auto;" alt="you shall not pass">
 
 _Written by 0x5h4q | [0x5h4q.github.io](https://0x5h4q.github.io)_
