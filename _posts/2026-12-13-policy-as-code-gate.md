@@ -41,6 +41,9 @@ I didn't need to become a Terraform guy. I needed exactly one thing out of it: a
 
 That's the whole mental model. Write resources in HCL, run `terraform plan`, then dump that plan as JSON. My policies read the JSON. They never look at the `.tf` at all.
 
+![ned-terraform](/assets/images/IACGATE/ned-terraform.png)
+*Resource blocks in HCL. From [Ned in the Cloud](https://nedinthecloud.com)'s Terraform video, where a lot of this clicked for me.*
+
 ```bash
 terraform plan -out tfplan
 terraform show -json tfplan > plan.json
@@ -69,6 +72,9 @@ A couple of `skip_*` flags on the AWS provider and `plan` runs with zero credent
 Engine is OPA, language is Rego. The syntax annoyed me at first, won't lie. Then one KubeCon slide flipped it, and it's the best thing I learned all week.
 
 The slide asked: what's wrong with this policy?
+
+![fail-open-slide](/assets/images/IACGATE/fail-open-slide.png)
+*From a KubeCon / CloudNativeCon North America 2026 OPA talk.*
 
 ```rego
 package app
