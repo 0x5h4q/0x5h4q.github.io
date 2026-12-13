@@ -19,9 +19,13 @@ p {
 
 ## Overview
 
-I break things for a living. Pentests, recon, VDPs. And the stuff I keep finding is almost never clever. It's a bucket left open. A security group flung wide. Config that should never have made it to prod.
+So you know I break things for a living yes?
 
-So I got tired of finding it after the fact and decided to build the thing that catches it before. This post is the first working piece: a policy-as-code gate that reads a Terraform plan, runs my rules against it, and blocks anything that fails. No cloud account, runs anywhere, and it already nukes a public S3 bucket four ways.
+Pentests, recon, VDPs. And the stuff I keep finding is almost never clever. It's a bucket left open. A security group flung wide. Config that should never have made it to prod.
+
+So I got tired of finding it after the fact and decided to build the thing that catches it before. This post is the first working piece.
+
+So voila I give you, Kai. A policy-as-code gate that reads a Terraform plan, runs my rules against it, and blocks anything that fails. No cloud account, runs anywhere, and it already nukes a public S3 bucket four ways ;).
 
 Learned the moving parts from [Ned in the Cloud](https://nedinthecloud.com)'s Terraform video and a KubeCon OPA talk, then wired them into something of my own.
 
@@ -69,7 +73,7 @@ A couple of `skip_*` flags on the AWS provider and `plan` runs with zero credent
 
 ## 3. The Rego trap that got me
 
-Engine is OPA, language is Rego. The syntax annoyed me at first, won't lie. Then one KubeCon slide flipped it, and it's the best thing I learned all week.
+Engine is OPA, language is Rego. The syntax annoyed me at first won't lie. Then one KubeCon slide flipped it, and it's the best thing I learned all week.
 
 The slide asked: what's wrong with this policy?
 
@@ -115,7 +119,7 @@ None of this touches HashiCorp's hosted platform. Given the week they're having,
 
 ## 5. Policy one
 
-Going in, my fear was "how do I write a policy for a thing I barely know?" Turns out it's embarrassingly simple. A plan is just JSON. A Rego rule is just filtering JSON. Loop the data, keep what matches, flag the bad.
+Going in, my "hmmm" moment was "how do I write a policy for a thing I barely know?" Turns out it's embarrassingly simple. A plan is just JSON. A Rego rule is just filtering JSON. Loop the data, keep what matches, flag the bad.
 
 ```rego
 package main
@@ -155,7 +159,7 @@ FAIL - restrict_public_buckets is false, public access is not fully blocked
 
 ![conftest-fail](/assets/images/IACGATE/conftest-fail.png)
 
-That red is the whole point. Plan went in, my rule read it, the bad bucket got blocked four ways. ✅
+That red is the whole point. Plan went in, my rule read it, the bad bucket got blocked four ways ✅️. 
 
 first policy, first blood (ง •̀_•́)ง
 
@@ -169,6 +173,9 @@ I'm building toward signed, verifiable evidence for every run, in the in-toto at
 
 After that: more rules (unencrypted storage, open security groups), a good-config test so it proves it passes clean infra too, and a GitHub Actions workflow so it kills a bad PR on its own.
 
+And ofcourse...TERRAGOAT!!!!
+
+Running against a set of predefined policies with real world scenarios is the best way to test and work on kai even more.
 ---
 
 ## What Did We Learn?
