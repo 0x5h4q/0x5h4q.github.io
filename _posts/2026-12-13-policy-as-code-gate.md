@@ -73,7 +73,7 @@ A couple of `skip_*` flags on the AWS provider and `plan` runs with zero credent
 
 ## 3. The Rego trap that got me
 
-Engine is OPA, language is Rego. The syntax annoyed me at first won't lie. Then one KubeCon slide flipped it, and it's the best thing I learned all week.
+Engine is OPA, language is Rego. The syntax annoyed me at first won't lie. Then one KubeCon slide flipped it and I realised I wasn't in the wrong. The syntax had changed in the new version released. Classic ×_×
 
 The slide asked: what's wrong with this policy?
 
