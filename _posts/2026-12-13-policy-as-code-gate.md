@@ -5,8 +5,8 @@ categories: [Cloud Security, DevSecOps]
 tags: [terraform, opa, rego, conftest, iac, policy-as-code]
 classes: wide
 header:
-  image: /assets/images/IACGATE/conftest-fail.png
-  teaser: /assets/images/IACGATE/conftest-fail.png
+  image: /assets/images/IACGATE/header.png
+  teaser: /assets/images/IACGATE/header.png
 ---
 
 <style>
