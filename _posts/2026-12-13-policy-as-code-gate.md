@@ -191,6 +191,6 @@ one bucket down, a whole cloud of misconfigs to go ಠ_ಠ
 
 SAYONARAAA!!!
 
-<img src="PASTE_YOUR_GIPHY_GIF_URL_HERE/giphy.gif" style="width: 100%; height: auto;" alt="you shall not pass">
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHZqZXMzamI0emhiMmxhcnA1azk2YndjZ2UzMWQ2dmpqZXA4aXJ6dSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/VbhG6l7WHk8LuX68EF/giphy.gif" style="width: 100%; height: auto;" alt="you shall not pass">
 
 _Written by 0x5h4q | [0x5h4q.github.io](https://0x5h4q.github.io)_
