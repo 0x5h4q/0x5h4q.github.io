@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="430" viewBox="0 0 1600 430" role="img" aria-labelledby="title desc">
+  <title id="title">Kai's four trust boundaries</title>
+  <desc id="desc">A change moves from a pull request to protected main, then through planning, artifact storage, evaluation and signing, verification, and apply. Red arrows mark four handoffs where the input must be checked again.</desc>
+  <defs>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#C44B4B"/></marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#4A5560"/></marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#23845B"/></marker>
+    <style>
+      .title { font: 700 34px Inter, Arial, sans-serif; fill: #172026; }
+      .subtitle { font: 20px Inter, Arial, sans-serif; fill: #53616A; }
+      .label { font: 600 21px Inter, Arial, sans-serif; fill: #172026; text-anchor: middle; }
+      .small { font: 600 16px Inter, Arial, sans-serif; text-anchor: middle; }
+      .legend { font: 18px Inter, Arial, sans-serif; fill: #53616A; }
+      .box { stroke-width: 2; rx: 18; }
+      .arrow { fill: none; stroke-width: 3; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="430" fill="#F6F6F1"/>
+  <text class="title" x="40" y="58">Where can things go wrong?</text>
+  <text class="subtitle" x="40" y="94">Four handoffs where Kai has to check the input again instead of trusting it.</text>
+
+  <!-- Trust boundary labels -->
+  <text class="small" x="238" y="142" fill="#C44B4B">1. review</text>
+  <text class="small" x="688" y="142" fill="#C44B4B">2. compare hashes</text>
+  <text class="small" x="913" y="142" fill="#C44B4B">3. re-hash + regenerate</text>
+  <text class="small" x="1138" y="142" fill="#C44B4B">4. verify evidence</text>
+  <text class="small" x="1363" y="142" fill="#23845B">only if passed</text>
+
+  <!-- Nodes -->
+  <rect class="box" x="30" y="165" width="190" height="120" fill="#D9EBFA" stroke="#71A6C8"/>
+  <text class="label" x="125" y="216"><tspan x="125">Pull request</tspan><tspan x="125" dy="29" font-weight="400">Terraform + policies</tspan></text>
+
+  <rect class="box" x="255" y="165" width="190" height="120" fill="#D9EBFA" stroke="#71A6C8"/>
+  <text class="label" x="350" y="216"><tspan x="350">Protected main</tspan><tspan x="350" dy="29" font-weight="400">review + owners</tspan></text>
+
+  <rect class="box" x="480" y="165" width="190" height="120" fill="#E6DDF7" stroke="#A28AC7"/>
+  <text class="label" x="575" y="216"><tspan x="575">Plan job</tspan><tspan x="575" dy="29" font-weight="400">tfplan + hashes</tspan></text>
+
+  <rect class="box" x="705" y="165" width="190" height="120" fill="#DDF5EF" stroke="#62B8AC"/>
+  <text class="label" x="800" y="216"><tspan x="800">Artifact store</tspan><tspan x="800" dy="29" font-weight="400">restricted files</tspan></text>
+
+  <rect class="box" x="930" y="165" width="190" height="120" fill="#E6DDF7" stroke="#A28AC7"/>
+  <text class="label" x="1025" y="216"><tspan x="1025">Evaluate + sign</tspan><tspan x="1025" dy="29" font-weight="400">policies + verdict</tspan></text>
+
+  <rect class="box" x="1155" y="165" width="190" height="120" fill="#E1F3E5" stroke="#73B98A"/>
+  <text class="label" x="1250" y="216"><tspan x="1250">kai verify</tspan><tspan x="1250" dy="29" font-weight="400">same plan + pass</tspan></text>
+
+  <rect class="box" x="1380" y="165" width="190" height="120" fill="#FFF0D4" stroke="#D9A94B"/>
+  <text class="label" x="1475" y="216"><tspan x="1475">kai apply</tspan><tspan x="1475" dy="29" font-weight="400">that exact tfplan</tspan></text>
+
+  <!-- Handoffs -->
+  <path class="arrow" d="M220 225 H250" stroke="#C44B4B" marker-end="url(#arrow-red)"/>
+  <path class="arrow" d="M445 225 H475" stroke="#4A5560" marker-end="url(#arrow-gray)"/>
+  <path class="arrow" d="M670 225 H700" stroke="#C44B4B" marker-end="url(#arrow-red)"/>
+  <path class="arrow" d="M895 225 H925" stroke="#C44B4B" marker-end="url(#arrow-red)"/>
+  <path class="arrow" d="M1120 225 H1150" stroke="#C44B4B" marker-end="url(#arrow-red)"/>
+  <path class="arrow" d="M1345 225 H1375" stroke="#23845B" marker-end="url(#arrow-green)"/>
+
+  <circle cx="238" cy="315" r="8" fill="#C44B4B"/>
+  <text class="legend" x="256" y="322">Red arrow: do not trust the handoff. Check the input again.</text>
+  <circle cx="1035" cy="315" r="8" fill="#23845B"/>
+  <text class="legend" x="1053" y="322">Green: the verified plan can proceed.</text>
+
+  <text class="subtitle" x="40" y="385">The policy judges the change. The hash identifies the exact file. The signature identifies the approving CI workflow.</text>
+</svg>
