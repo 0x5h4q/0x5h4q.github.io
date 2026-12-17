@@ -19,11 +19,11 @@ p {
 
 ## Overview
 
-Last post I built a policy that flags four unsafe S3 public access settings. Red text, four failures, first blood. I was proud of it.
+Last post I built a policy that flags four unsafe S3 public access settings. Red text, four failures, first blood. 
 
-Then I did what I do to everyone else's stuff for a living. I tried to get past it. It took one edit.
+Then I did what I do to everyone else's stuff... I tried to get break it 🙂. It took one edit.
 
-This post walks through that edit step by step, in plain English, and what it taught me. It's also where the project gets a name, a threat model and a public repo: **Kai**. [Kai on GitHub](https://github.com/0x5h4q/kai).
+This post walks through that edit step by step and what it taught me. It's also where the project gets a name, a threat model and a public repo: **Kai**. [Kai on GitHub](https://github.com/0x5h4q/kai).
 
 If you missed part one, here's all you need: Terraform describes cloud infrastructure as code, and before it changes anything it makes a **plan**. My gate reads that plan and blocks it if something dangerous is in there.
 
@@ -62,7 +62,7 @@ I made a bad config (settings off) and a good config (settings on). Bad gave 4 f
 
 ## 3. The one edit that beat it
 
-Think about how an attacker, or just a careless developer, would remove that safety switch.
+Think about how an attacker or just a (careless) developer, would remove that safety switch.
 
 They don't have to turn the settings off. They can **delete the whole safety block** from the code.
 
@@ -90,7 +90,9 @@ Empty deny means the plan passes.
    My gate:  0 failures, merge allowed
 ```
 
-This is the same trap from the KubeCon slide in part one: **undefined is not false.** I wrote a whole post about it and then shipped it in my own rule. ಠ_ಠ
+This is the same trap from the KubeCon slide in part one: **undefined is not false.** 
+
+I wrote a whole post about it and then shipped it in my own rule ಠ_ಠ
 
 Here's the part that bugs me most. This isn't a weird edge case. Removing protection is exactly what the gate exists to catch.
 
@@ -104,9 +106,9 @@ That's why fail-open is the worst failure a control can have. Green and wrong lo
 
 ---
 
-## 5. So I stopped writing rules and wrote a threat model
+## 5. This calls for a threat model no?
 
-My instinct was to start stacking more rules on top. Bad idea. I didn't know what I was defending yet. So I wrote down three things.
+My instinct was to start stacking more rules on top. And that was ofc...a bad idea. I didn't know what I was defending yet. So I wrote down three things.
 
 **What am I protecting?** The binary plan (`tfplan`), the `plan.json` made from it, the rules themselves, the verdict, and the identity that signs it.
 
@@ -115,7 +117,7 @@ My instinct was to start stacking more rules on top. Bad idea. I didn't know wha
 - a compromised step inside the CI pipeline
 - someone who swaps the plan between "checked" and "applied"
 
-**Where can things go wrong?** At every handoff. I count four of them:
+**Where can things go wrong?** 
 
 ![Four trust boundaries in Kai's path from pull request to apply](/assets/images/IACGATE/kai-trust-boundaries.png)
 
@@ -153,7 +155,7 @@ The new design rule for all of them is simple:
 
 ---
 
-## 7. What Kai is
+## 7. So what even is kai -_-?
 
 Kai is a policy gate for Terraform and OpenTofu plans. It tries to do two things:
 
