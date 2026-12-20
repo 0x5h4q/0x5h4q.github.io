@@ -27,10 +27,11 @@ Say you had a Terraform run in October and needed its audit trail in mid-Decembe
 
 That is the angle I am getting at. This post is not about whether HashiCorp messed up. It is about a question every team using a hosted policy check should be able to answer.
 
-**If the platform goes offline, rotates its logs, or just forgets, can you still prove what passed?
-**
+**If the platform goes offline, rotates its logs, or just forgets, can you still prove what passed?**
 
 I am building **Kai**, an open-source policy gate for Terraform and OpenTofu plans. Below is what the public record says, what the incident changed in my design, and what Kai actually does today.
+
+If you are just joining, this is the third post in the Kai series. In [the first one]({% post_url 2026-12-13-policy-as-code-gate %}) I introduced the gate, why I am building it when scanners already exist, and the Rego trap that got me. In [the second]({% post_url 2026-12-17-my-policy-passed-everything %}) I broke my own policy with one edit and mapped three ways a gate can fail open. You do not need either to follow this one, but they explain where Kai is coming from.
 
 (The short version, up front: **Kai would not have prevented this incident.**)
 
