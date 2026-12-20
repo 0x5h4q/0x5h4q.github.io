@@ -67,7 +67,9 @@ The researcher reporting said some of the credentials looked like release keys a
 
 ## 3. Lesson 1: your evidence should outlive the platform
 
-So manchester united going up against arsenal yeah? If the referee's notebook is the only record of the score and the stadium locks up, you are left with your memory. A signed copy of that notebook in your own bag is still proof after everyone goes home.
+So manchester united going up against arsenal yeah? (Ggs at 8 mins😭) 
+
+If the referee's notebook is the only record of the score and the stadium locks up, you are left with your memory. A signed copy of that notebook in your own bag is still proof after everyone goes home.
 
 A lot of policy checks work like that notebook right now. The verdict lives inside the hosted platform. Its run history, dashboard, audit log. That is fine until the platform is suspended, the retention window rolls over, or your access changes. During this incident HCP Terraform was down for **six** days, and the extended audit trail starts at November 26 and disappears again on December 28.
 
