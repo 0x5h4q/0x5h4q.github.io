@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="430" viewBox="0 0 1600 430" role="img" aria-labelledby="title desc">
+  <title id="title">Where does your proof live?</title>
+  <desc id="desc">A hosted control plane holds borrowed evidence that can disappear when the platform is suspended or its retention expires. A signed attestation bundle in your own artifact storage is verified offline by kai verify against the local tfplan, then kai apply uses that exact file. The evidence flow is a planned design; only the Phase 1 policy engine exists today.</desc>
+  <defs>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#C44B4B"/></marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#23845B"/></marker>
+    <style>
+      .title { font: 700 34px Inter, Arial, sans-serif; fill: #172026; }
+      .subtitle { font: 20px Inter, Arial, sans-serif; fill: #53616A; }
+      .label { font: 600 21px Inter, Arial, sans-serif; fill: #172026; text-anchor: middle; }
+      .item { font: 400 16px Inter, Arial, sans-serif; fill: #53616A; text-anchor: middle; }
+      .small { font: 600 16px Inter, Arial, sans-serif; text-anchor: middle; }
+      .legend { font: 18px Inter, Arial, sans-serif; fill: #53616A; }
+      .box { stroke-width: 2; rx: 18; }
+      .arrow { fill: none; stroke-width: 3; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="430" fill="#F6F6F1"/>
+  <text class="title" x="40" y="56">Where does your proof live?</text>
+  <text class="subtitle" x="40" y="90">Target design: a verdict should still be verifiable without the platform that ran the check.</text>
+
+  <!-- Borrowed evidence -->
+  <rect class="box" x="30" y="130" width="390" height="170" fill="#F7E5E2" stroke="#C44B4B" stroke-dasharray="9 6"/>
+  <text class="label" x="225" y="174">Hosted control plane</text>
+  <text class="item" x="225" y="208">eval runs &#183; dashboards</text>
+  <text class="item" x="225" y="234">approval history &#183; audit logs</text>
+  <text class="small" x="225" y="270" fill="#C44B4B">can be suspended or expire</text>
+
+  <!-- Portable evidence in the reader's own storage -->
+  <rect class="box" x="470" y="130" width="340" height="170" fill="#DDF5EF" stroke="#62B8AC"/>
+  <text class="label" x="640" y="174">Your artifact storage</text>
+  <text class="item" x="640" y="208">signed attestation bundle</text>
+  <text class="item" x="640" y="232">plan hashes &#183; policy digest</text>
+  <text class="item" x="640" y="256">verdict &#183; coverage &#183; signer</text>
+
+  <!-- Planned verification and apply -->
+  <rect class="box" x="850" y="130" width="310" height="170" fill="#E1F3E5" stroke="#73B98A"/>
+  <text class="label" x="1005" y="174">kai verify (planned)</text>
+  <text class="item" x="1005" y="208">re-hash the local tfplan</text>
+  <text class="item" x="1005" y="232">pin signer + policy digest</text>
+  <text class="item" x="1005" y="256">no call to the platform</text>
+
+  <rect class="box" x="1210" y="130" width="360" height="170" fill="#FFF0D4" stroke="#D9A94B"/>
+  <text class="label" x="1390" y="174">kai apply (planned)</text>
+  <text class="item" x="1390" y="208">only the exact tfplan</text>
+  <text class="item" x="1390" y="232">that verify just checked</text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M812 215 H846" stroke="#23845B" marker-end="url(#arrow-green)"/>
+  <path class="arrow" d="M1162 215 H1206" stroke="#23845B" marker-end="url(#arrow-green)"/>
+
+  <!-- Legend -->
+  <circle cx="40" cy="333" r="8" fill="#C44B4B"/>
+  <text class="legend" x="58" y="340">Borrowed: expires or goes offline with the platform.</text>
+  <circle cx="640" cy="333" r="8" fill="#23845B"/>
+  <text class="legend" x="658" y="340">Portable: verify offline against the plan you hold.</text>
+
+  <text class="subtitle" x="40" y="396">Planned design. Kai today: Phase 0 and the Phase 1 S3 policy only. Signing, verification, and apply are not built yet.</text>
+</svg>
