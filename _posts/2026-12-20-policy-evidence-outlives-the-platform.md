@@ -21,11 +21,18 @@ p {
 
 On December 9, 2026, HashiCorp suspended HCP Terraform (the hosted service you might know as Terraform Cloud) after finding unauthorized access inside it. It came back on December 15 with auto-apply switched off on all runs and workspaces. For Standard and Premium customers, audit log retention was stretched back to November 26, but only until December 28. After that it goes back to the normal 14 days.
 
-Stop on that last detail for a second. Say you had a Terraform run in October and needed its audit trail in mid-December. A suspended platform cannot hand you what it no longer keeps.
+Alright so I need you to hold on that last detail for a second.
 
-That is the angle I care about here. This post is not about whether HashiCorp messed up. It is about a question every team using a hosted policy check should be able to answer: if the platform goes offline, rotates its logs, or just forgets, can you still prove what passed?
+Say you had a Terraform run in October and needed its audit trail in mid-December. A suspended platform cannot hand you what it no longer keeps.
 
-I am building Kai, an open-source policy gate for Terraform and OpenTofu plans. Below is what the public record says, what the incident changed in my design, and what Kai actually does today. The short version, up front: **Kai would not have prevented this incident.**
+That is the angle I am getting at. This post is not about whether HashiCorp messed up. It is about a question every team using a hosted policy check should be able to answer.
+
+**If the platform goes offline, rotates its logs, or just forgets, can you still prove what passed?
+**
+
+I am building **Kai**, an open-source policy gate for Terraform and OpenTofu plans. Below is what the public record says, what the incident changed in my design, and what Kai actually does today.
+
+(The short version, up front: **Kai would not have prevented this incident.**)
 
 ## 1. What HashiCorp confirmed
 
@@ -53,13 +60,15 @@ They reported that two long-lived HashiCorp GitHub bot accounts pushed credentia
 
 Some of it failed. HashiCorp's CI Vault refused connections from GitHub-hosted runners. GitHub held some suspicious workflows for approval. Jobs aimed at self-hosted runners were cancelled.
 
-One mismatch is worth keeping straight. Researcher reporting said some of the credentials looked like release keys and signing-service client credentials. HashiCorp's own review found no evidence the Signore1 signing key was compromised or exfiltrated, and no unauthorized successful release signing from December 4 through 12. So do not turn that into "the signing key was stolen." Nobody has confirmed that.
+One mismatch is worth keeping straight.
+
+The researcher reporting said some of the credentials looked like release keys and signing-service client credentials. HashiCorp's own review found no evidence the Signore1 signing key was compromised or exfiltrated, and no unauthorized successful release signing from December 4 through 12. So do not turn that into "the signing key was stolen." Nobody has confirmed that.
 
 ## 3. Lesson 1: your evidence should outlive the platform
 
-Picture a referee at a football match. If the referee's notebook is the only record of the score and the stadium locks up, you are left with your memory. A signed copy of that notebook in your own bag is still proof after everyone goes home.
+So manchester united going up against arsenal yeah? If the referee's notebook is the only record of the score and the stadium locks up, you are left with your memory. A signed copy of that notebook in your own bag is still proof after everyone goes home.
 
-A lot of policy checks work like that notebook right now. The verdict lives inside the hosted platform: its run history, its dashboard, its audit log. That is fine until the platform is suspended, the retention window rolls over, or your access changes. During this incident HCP Terraform was down for six days, and the extended audit trail starts at November 26 and disappears again on December 28.
+A lot of policy checks work like that notebook right now. The verdict lives inside the hosted platform. Its run history, dashboard, audit log. That is fine until the platform is suspended, the retention window rolls over, or your access changes. During this incident HCP Terraform was down for **six** days, and the extended audit trail starts at November 26 and disappears again on December 28.
 
 That is the design problem behind Kai's planned evidence layer. This is the shape I am aiming for:
 
@@ -72,15 +81,17 @@ tfplan -> plan.json -> Rego policy bundle -> verdict
 
 ![Where does your proof live? Borrowed proof sits inside a hosted platform and goes with it when it is suspended. Portable proof is a signed attestation in your own storage, verified offline against the exact plan, then applied only if it passes](/assets/images/IACGATE/kai-evidence-outlives-platform.png)
 
-The signed attestation records which exact plan bytes were checked, which policy bundle and engine versions produced the verdict, and which CI identity signed it. It stores hashes, verdicts, policy digests, coverage, resource addresses, and safe messages. It never stores raw `tfplan` or `plan.json` contents, because plan files can contain secret values.
+The signed attestation records which exact plan bytes were checked, which policy bundle and engine versions produced the verdict, and which CI identity signed it. It stores hashes, verdicts, policy digests, coverage, resource addresses, and safe messages. It never stores raw `tfplan` or `plan.json` contents because plan files can contain secret values.
 
-Verification is designed to work offline, against the plan you hold and the identity you pin. You should not need HashiCorp's servers, or any vendor's, to answer "what passed?"
+Verification is designed to work offline, against the plan you hold and the identity you pin. You should not need HashiCorp's servers or any vendor's, to answer _"what passed?"_
 
-To be clear about where things stand: **the attestation layer is planned, not shipped.** What exists today is the policy engine, covered in section 6.
+NOTE!!!
+
+To be clear about where things stand currently: **the attestation layer is planned, not shipped.** What exists today is the policy engine, covered in section 6.
 
 ## 4. Lesson 2: CI identity is the perimeter
 
-A notary stamp tells you which notary stamped the paper. It does not tell you the notary read it properly, or that nobody broke into the notary's office.
+OKay so a notary stamp tells you which notary stamped the paper. It does not tell you the notary read it properly, or that nobody broke into the notary's office.
 
 The reported attack did not need a Terraform zero-day. It used trusted accounts with write access. That is the boundary a signature cannot erase. A signed attestation can prove:
 
@@ -98,7 +109,7 @@ Even with all of that, a compromised workflow on the protected branch can still 
 
 The most useful phrase in the December 17 update is "within the scope of their existing permissions."
 
-Think of a stolen badge. It opens exactly the doors it was issued for, and the door reader sees nothing wrong. Authentication passes. Authorization passes. That is the blind spot. A policy gate judges what a plan will change. It cannot tell whether the person asking for the change is honest.
+Think of a stolen badge. It opens exactly the doors it was issued for and the door reader sees nothing wrong. Authentication passes. Authorization passes. That is the blind spot. A policy gate judges what a plan will change. It cannot tell whether the person asking for the change is honest.
 
 So least privilege and a small blast radius still matter next to any policy layer. For Kai, the planned controls are simple: the evaluation job holds no cloud credentials, runs with network egress denied, and should not keep plan contents around. The honest limit stays: if an attacker controls the process that reads the plan, they can read the plan. Isolation and least privilege reduce the damage. They do not make a compromised runner safe.
 
@@ -111,15 +122,15 @@ Phase 0 and Phase 1 only.
 - Real Terraform plan JSON fixtures generated offline with mock credentials. The good fixture gives 0 findings. The bad fixture gives 6.
 - A threat model covering assets, adversaries, trust boundaries, non-goals, and known limitations.
 
-Not built yet: the Go CLI, Phase 2 unknown-value handling (outcomes Kai cannot verify get blocked by default), Phase 3 signed attestations, Phase 4 offline verification, and Phase 5 the apply gate. A local TerraGoat clone is waiting as a realistic plan corpus for later validation. It is not a benchmark against Checkov, and I have not run Kai against it yet.
+Not built yet: the Go CLI, Phase 2 unknown-value handling (outcomes Kai cannot verify get blocked by default), Phase 3 signed attestations, Phase 4 offline verification, and Phase 5 the apply gate. A local TerraGoat clone is waiting as a realistic plan corpus for later validation. It is not a benchmark against tools like Checkov, and I have not run Kai against it yet.
 
 Kai is not a CI identity system, not a secret scanner, and not a CSPM. That is exactly why I will not claim it stops an incident like this one. This incident is a design lesson about portable evidence and CI identity. It is not a prevention story.
 
-## The question worth keeping
+## Now...the question
 
 The useful question is not "did the scanner say pass?" It is this: **can you prove later which plan passed, which policies ran, and which identity signed the verdict, even if the platform that hosted the check is gone tomorrow?**
 
-That is what I am building toward. The policy check exists. The proof layer is next.
+That is what I am building toward for Kai. The policy check exists. The proof layer is next.
 
 ## Sources
 
@@ -131,9 +142,11 @@ That is what I am building toward. The policy check exists. The proof layer is n
 - [BleepingComputer: HashiCorp confirms Terraform cloud breach, suspends services](https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/)
 - [Sulat: HashiCorp finishes its HCP Terraform investigation](https://news.sulat.com/2026/12/18/hcp-terraform-investigation)
 
-The repo is public at [0x5h4q/kai](https://github.com/0x5h4q/kai). This post is a design reflection, not a disclosure of anything new from HashiCorp.
+The repo is public at [0x5h4q/kai](https://github.com/0x5h4q/kai).
 
-Until we meet again ;)
+Just to put it out there folks, this post is a design reflection and not a disclosure of anything new from HashiCorp.
+
+Until we meet again ;). PS:DUNESDAY was peak ヽ(^。^)ノ
 
 <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWd5a2xpd3o5cTdobnUxdGJvYWtrazNlaGd3c3htMGppcDBrM29tbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/0i96Lsj1cdNKXaFVPD/giphy.gif" style="width: 100%; height: auto;" alt="Thor arrives in a flash of lightning">
 
